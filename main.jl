@@ -94,7 +94,6 @@ function setAxes(figSize=(800,600),fontSize=17)
 end
 
 function plotResponse!(ax1,ax2,ax3,sol;color=:blue,label="")
-    # plot response
     lines!(ax1,sol.t,sol[1,:];color=color,linewidth=2,label=label)
     lines!(ax2,sol.t,sol[2,:];color=color,linewidth=2)
     lines!(ax3,sol.t,sol[3,:];color=color,linewidth=2)
@@ -110,10 +109,10 @@ k2 = 5.0  # N/m
 p_sys = [m1,m2,m3,k1,k2]
 
 # LQR weights and Kalman filter covariances
-Q = Diagonal([100,15,30,50,10,10,1000])    # cost functional: J[x,u] = ∫ xᵀQx+uᵀRu dt
+Q = Diagonal([10,10,500,10,10,500,10000])    # cost functional: J[x,u] = ∫ xᵀQx+uᵀRu dt
 R = 0.1
-Q_n = I(6)  # nominal process noise covariance
-R_n = 5.0   # nominal measurement noise covariance (trust dynamics => lower nominal process noise)
+Q_n = I(6)  # nominal process noise covariance (trust dynamics => lower nominal process noise)
+R_n = 5.0   # nominal measurement noise covariance 
 
 # ---control and estimation---
 # state-space matrices
